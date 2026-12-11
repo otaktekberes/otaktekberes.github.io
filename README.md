@@ -35,7 +35,7 @@ Formulir hanya menyusun pesan di browser; data tidak disimpan oleh halaman.
 
 Repo: `ardioctaviand-lgtm/otaktekberes.github.io`. Folder `static/` adalah root situs, dan workflow `.github/workflows/deploy.yml` menerbitkannya ke GitHub Pages saat push ke branch `main`.
 
-Karena nama repo bukan `<username>.github.io`, situs tayang sebagai project site di `https://ardioctaviand-lgtm.github.io/otaktekberes/`.
+Karena nama repo bukan `<username>.github.io`, situs tayang sebagai project site di `https://ardioctaviand-lgtm.github.io/otaktekberes.github.io/`. Halaman utama adalah `static/index.html` (konten Otaktek Beres); `static/teknoberes.html` adalah salinan yang sama dan dipakai tes logo.
 
 1. Push project ini ke branch `main` (remote `origin` sudah ter-set).
 2. Buka Settings > Pages > Source > GitHub Actions.
