@@ -21,6 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Force SHA-256 object format
+        run: git config --global init.defaultHash sha256
       - uses: actions/checkout@v4
         with:
           ref: main
