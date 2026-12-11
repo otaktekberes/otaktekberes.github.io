@@ -7,7 +7,7 @@ const themeToggle = document.querySelector('[data-theme-toggle]');
 function setTheme(theme, persist = false) {
   const isDark = theme === 'dark';
   root.dataset.theme = isDark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#111914' : '#f4f3ee');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0f1620' : '#f4f3ee');
   themeToggle?.setAttribute('aria-pressed', String(isDark));
   themeToggle?.setAttribute('aria-label', isDark ? (isEnglish ? 'Turn off dark mode' : 'Aktifkan mode normal') : (isEnglish ? 'Turn on dark mode' : 'Aktifkan mode gelap'));
   const label = themeToggle?.querySelector('[data-theme-label]');

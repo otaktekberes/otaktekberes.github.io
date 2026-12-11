@@ -1,14 +1,14 @@
 :root {
   --paper: #f4f3ee;
-  --paper-deep: #e9ebe3;
-  --ink: #17211b;
-  --muted: #5b665e;
-  --line: #d3d7ce;
-  --green: #264434;
-  --green-deep: #14261d;
-  --lime: #d3dbb0;
-  --orange: #b56b4b;
-  --orange-ink: #8f4c33;
+  --paper-deep: #e7eaf0;
+  --ink: #111a22;
+  --muted: #5b6574;
+  --line: #d2d8e0;
+  --green: #383b43;
+  --green-deep: #1b2530;
+  --lime: #b9c6d4;
+  --orange: #0a5f96;
+  --orange-ink: #083e63;
   --on-deep: #f4f3ee;
   --font: "Montserrat", sans-serif;
   --page: 1120px;
@@ -17,17 +17,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111914;
-  --paper-deep: #1a241d;
-  --ink: #eef1e9;
-  --muted: #b9c2b8;
-  --line: #3b463e;
-  --green: #294535;
-  --green-deep: #16251d;
-  --lime: #d8dfb5;
-  --orange: #e0a184;
-  --orange-ink: #e8b69f;
-  --on-deep: #eef1e9;
+  --paper: #0f1620;
+  --paper-deep: #17202b;
+  --ink: #e7edf4;
+  --muted: #b5c0cf;
+  --line: #3a4452;
+  --green: #383b43;
+  --green-deep: #17202b;
+  --lime: #c9d4e0;
+  --orange: #9ccdff;
+  --orange-ink: #b9d3e6;
+  --on-deep: #e7edf4;
 }
 
 *,
@@ -155,7 +155,7 @@ button, input, select, textarea { font: inherit; }
 }
 .nav-cta .icon-arrow { width: 16px; height: 16px; color: var(--lime); }
 .nav-cta:hover,
-:root[data-theme="dark"] .nav-cta:hover { background: #315541; border-color: #315541; }
+:root[data-theme="dark"] .nav-cta:hover { background: #3b4b61; border-color: #3b4b61; }
 
 .header-actions {
   display: flex;
@@ -333,7 +333,7 @@ h2 em,
   border-color: var(--green);
   color: var(--on-deep);
 }
-.button-primary:hover { background: #315541; border-color: #315541; }
+.button-primary:hover { background: #3b4b61; border-color: #3b4b61; }
 .button-primary .icon-arrow { width: 17px; height: 17px; color: var(--lime); }
 
 .text-link {
@@ -932,7 +932,7 @@ h2 em,
   cursor: pointer;
   transition: background 0.2s ease;
 }
-.button-lime:hover { background: #e7e2c7; }
+.button-lime:hover { background: #d7dfe8; }
 .button-lime .icon-arrow { width: 18px; height: 18px; color: var(--green-deep); }
 
 .form-status {
@@ -948,7 +948,7 @@ h2 em,
 .service-form-hint {
   min-height: 14px;
   margin: -3px 0 1px;
-  color: #b8c8b8;
+  color: #b5c0cf;
   font-size: 11px;
   line-height: 1.5;
 }
