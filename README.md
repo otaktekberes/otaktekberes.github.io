@@ -33,15 +33,15 @@ Formulir hanya menyusun pesan di browser; data tidak disimpan oleh halaman.
 
 ## Deploy ke GitHub Pages
 
-Repo: `ardioctaviand-lgtm/otaktekberes.github.io`. Folder `static/` adalah root situs, dan workflow `.github/workflows/deploy.yml` menerbitkannya ke GitHub Pages saat push ke branch `main`.
+Repo: `otaktekberes/otaktekberes.github.io`. Folder `static/` adalah root situs, dan workflow `.github/workflows/deploy.yml` menerbitkannya ke GitHub Pages saat push ke branch `main`.
 
-Karena nama repo bukan `<username>.github.io`, situs tayang sebagai project site di `https://ardioctaviand-lgtm.github.io/otaktekberes.github.io/`. Halaman utama adalah `static/index.html` (konten Otaktek Beres); `static/teknoberes.html` adalah salinan yang sama dan dipakai tes logo.
+Karena repo bernama sama dengan username GitHub + `.github.io`, ini user site dan tayang di root: `https://otaktekberes.github.io/`. Halaman utama adalah `static/index.html` (konten Otaktek Beres); `static/teknoberes.html` adalah salinan yang sama dan dipakai tes logo.
 
 1. Push project ini ke branch `main` (remote `origin` sudah ter-set).
 2. Buka Settings > Pages > Source > GitHub Actions.
 3. Tunggu workflow selesai, lalu buka URL di atas.
 
-Catatan: GitHub Pages hanya menyajikan file statis; backend Rust/Axum tidak dijalankan di sana. Formulir saat ini hanya menyusun pesan WhatsApp di browser, sehingga landing page tetap berfungsi. Untuk mendapatkan URL root `otaktekberes.github.io`, repo harus berada di akun `otaktekberes` atau memakai custom domain.
+Catatan: GitHub Pages hanya menyajikan file statis; backend Rust/Axum tidak dijalankan di sana. Formulir saat ini hanya menyusun pesan WhatsApp di browser, sehingga landing page tetap berfungsi. Situs berada di akun `otaktekberes` dan repo `otaktekberes.github.io`, sehingga URL-nya `https://otaktekberes.github.io/`.
 
 Tes frontend (Node.js): `node --test tests/dev-server.test.cjs tests/form-utils.test.cjs tests/service-content.test.cjs tests/logo.test.cjs`.
 

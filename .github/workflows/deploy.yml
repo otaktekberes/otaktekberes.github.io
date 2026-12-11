@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Download source
         run: |
-          curl -L --fail https://codeload.github.com/ardioctaviand-lgtm/otaktekberes.github.io/tar.gz/refs/heads/main -o source.tar.gz
+          curl -L --fail "https://codeload.github.com/${{ github.repository }}/tar.gz/refs/heads/main" -o source.tar.gz
           tar -xzf source.tar.gz --strip-components=1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
