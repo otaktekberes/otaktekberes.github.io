@@ -98,7 +98,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .parse()?;
     let listener = TcpListener::bind(address).await?;
 
-    println!("otaktek_beres landing page berjalan di http://{address}");
+    println!("OtakTek_Beres landing page berjalan di http://{address}");
     axum::serve(listener, app).await?;
     Ok(())
 }

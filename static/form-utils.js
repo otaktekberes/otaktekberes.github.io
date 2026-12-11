@@ -3,8 +3,15 @@
     if (typeof phone !== 'string' || !/^\d{8,15}$/.test(phone)) return null;
 
     const clean = (value) => String(value ?? '').trim();
-    const message = [
-      'Halo, saya ingin konsultasi melalui otaktek_beres.',
+    const isEnglish = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+    const message = isEnglish ? [
+      "Hello, I'd like to consult via OtakTek_Beres.",
+      `Name: ${clean(values.name)}`,
+      `Contact: ${clean(values.contact)}`,
+      `Service: ${clean(values.service)}`,
+      `Needs: ${clean(values.details)}`,
+    ] : [
+      'Halo, saya ingin konsultasi melalui OtakTek_Beres.',
       `Nama: ${clean(values.name)}`,
       `Kontak saya: ${clean(values.contact)}`,
       `Layanan: ${clean(values.service)}`,

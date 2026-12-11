@@ -1,6 +1,6 @@
-# otaktek_beres — landing page servis laptop & website
+# OtakTek_Beres — landing page servis laptop & website
 
-Landing page berbahasa Indonesia untuk jasa servis laptop dan pembuatan website. Backend menggunakan Rust, Axum, dan Tokio; HTML, CSS, serta JavaScript berada di folder `static/` dan disematkan saat build.
+Landing page tersedia dalam Bahasa Indonesia dan Inggris; gunakan tombol EN/ID di header untuk berpindah bahasa. Backend menggunakan Rust, Axum, dan Tokio; HTML, CSS, serta JavaScript berada di folder `static/` dan disematkan saat build.
 
 Fitur: tema terang/gelap tersimpan, indeks layanan yang memilih panel detail interaktif, navigasi mobile, FAQ satu-buka, reveal ringan saat scroll, dan formulir konsultasi dengan petunjuk serta progres langsung. Tampilan memakai arah editorial bertipografi serif/sans tanpa mockup produk dekoratif.
 
@@ -35,7 +35,7 @@ Formulir hanya menyusun pesan di browser; data tidak disimpan oleh halaman.
 
 Repo: `otaktekberes/otaktekberes.github.io`. Folder `static/` adalah root situs, dan workflow `.github/workflows/deploy.yml` menerbitkannya ke GitHub Pages saat push ke branch `main`.
 
-Karena repo bernama sama dengan username GitHub + `.github.io`, ini user site dan tayang di root: `https://otaktekberes.github.io/`. Halaman utama adalah `static/index.html` (konten Otaktek Beres); `static/teknoberes.html` adalah salinan yang sama dan dipakai tes logo.
+Karena repo bernama sama dengan username GitHub + `.github.io`, ini user site dan tayang di root: `https://otaktekberes.github.io/`. Halaman utama adalah `static/index.html` (Bahasa Indonesia) dan `static/en.html` (English); `static/teknoberes.html` adalah salinan halaman Indonesia untuk dev server, backend Rust, dan tes logo.
 
 1. Push project ini ke branch `main` (remote `origin` sudah ter-set).
 2. Buka Settings > Pages > Source > GitHub Actions.

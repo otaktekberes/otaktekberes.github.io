@@ -1,15 +1,17 @@
 const CONTACT_WHATSAPP = '6282128043450'; // Nomor WhatsApp bisnis dengan kode negara, hanya angka.
 
 const root = document.documentElement;
+const LANG = root.lang === 'en' ? 'en' : 'id';
+const isEnglish = LANG === 'en';
 const themeToggle = document.querySelector('[data-theme-toggle]');
 function setTheme(theme, persist = false) {
   const isDark = theme === 'dark';
   root.dataset.theme = isDark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#171a16' : '#f4f1e8');
   themeToggle?.setAttribute('aria-pressed', String(isDark));
-  themeToggle?.setAttribute('aria-label', isDark ? 'Aktifkan mode normal' : 'Aktifkan mode gelap');
+  themeToggle?.setAttribute('aria-label', isDark ? (isEnglish ? 'Turn off dark mode' : 'Aktifkan mode normal') : (isEnglish ? 'Turn on dark mode' : 'Aktifkan mode gelap'));
   const label = themeToggle?.querySelector('[data-theme-label]');
-  if (label) label.textContent = isDark ? 'Tema: gelap' : 'Tema: normal';
+  if (label) label.textContent = isDark ? (isEnglish ? 'Theme: dark' : 'Tema: gelap') : (isEnglish ? 'Theme: light' : 'Tema: normal');
   if (persist) {
     try { localStorage.setItem('otaktek_beres-theme', isDark ? 'dark' : 'light'); } catch {}
   }
@@ -27,12 +29,12 @@ const navigation = document.querySelector('#primary-nav');
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Buka menu' : 'Tutup menu');
+  menuButton.setAttribute('aria-label', isOpen ? (isEnglish ? 'Close menu' : 'Tutup menu') : (isEnglish ? 'Open menu' : 'Buka menu'));
   navigation?.classList.toggle('is-open', !isOpen);
 });
 navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', 'Buka menu');
+  menuButton?.setAttribute('aria-label', isEnglish ? 'Open menu' : 'Buka menu');
   navigation.classList.remove('is-open');
 }));
 document.querySelectorAll('[data-select-service]').forEach((link) => link.addEventListener('click', () => {
@@ -46,7 +48,7 @@ document.querySelectorAll('[data-select-service]').forEach((link) => link.addEve
 const serviceTabs = [...document.querySelectorAll('[data-service-tab]')];
 const servicePanel = document.querySelector('#service-panel');
 function activateServiceTab(key, moveFocus = false) {
-  const content = window.ServiceContent?.getServiceContent(key);
+  const content = window.ServiceContent?.getServiceContent(key, LANG);
   const activeTab = serviceTabs.find((tab) => tab.dataset.serviceTab === key);
   if (!content || !activeTab || !servicePanel) return;
 
@@ -105,7 +107,20 @@ const formStatus = document.querySelector('#form-status');
 const serviceChoice = document.querySelector('#service-choice');
 const detailsField = document.querySelector('#customer-details');
 const serviceHint = document.querySelector('#service-form-hint');
-const serviceGuidance = {
+const serviceGuidance = isEnglish ? {
+  'Laptop service': {
+    placeholder: 'Example: laptop runs hot, shuts down suddenly, or needs an SSD upgrade.',
+    hint: 'Mention the symptoms, when they started, and the laptop model if known.',
+  },
+  'Website build': {
+    placeholder: 'Example: business profile, service pages, and a WhatsApp contact button.',
+    hint: 'Describe the type of business, the website goal, and the features you need.',
+  },
+  'Not sure': {
+    placeholder: 'Describe your problem or goal; we will map it together.',
+    hint: "That's fine if you are not sure yet. Start with your need.",
+  },
+} : {
   'Servis laptop': {
     placeholder: 'Contoh: laptop cepat panas, mati mendadak, atau perlu upgrade SSD.',
     hint: 'Sebutkan gejala, kapan mulai terjadi, dan model laptop jika diketahui.',
@@ -125,8 +140,8 @@ function updateServiceGuidance() {
     if (detailsField) detailsField.placeholder = guidance.placeholder;
     if (serviceHint) serviceHint.textContent = guidance.hint;
   } else {
-    if (detailsField) detailsField.placeholder = 'Gejala laptop atau gambaran website yang dibutuhkan';
-    if (serviceHint) serviceHint.textContent = 'Pilih layanan untuk melihat info yang sebaiknya disiapkan.';
+    if (detailsField) detailsField.placeholder = isEnglish ? 'Laptop symptoms or a description of the website you need' : 'Gejala laptop atau gambaran website yang dibutuhkan';
+    if (serviceHint) serviceHint.textContent = isEnglish ? 'Choose a service to see what you should prepare.' : 'Pilih layanan untuk melihat info yang sebaiknya disiapkan.';
   }
 }
 serviceChoice?.addEventListener('change', updateServiceGuidance);
@@ -141,7 +156,7 @@ function updateFormProgress() {
   progressTrack.setAttribute('aria-valuemax', String(total));
   progressTrack.setAttribute('aria-valuenow', String(count));
   if (progressBar) progressBar.style.width = `${percent}%`;
-  if (progressText) progressText.textContent = `${count}/${total} lengkap`;
+  if (progressText) progressText.textContent = `${count}/${total} ${isEnglish ? 'complete' : 'lengkap'}`;
 }
 requiredFields.forEach((field) => {
   field.addEventListener('input', updateFormProgress);
@@ -161,12 +176,12 @@ inquiryForm?.addEventListener('submit', (event) => {
   const data = new FormData(inquiryForm);
   const url = window.FormUtils?.buildWhatsAppUrl(CONTACT_WHATSAPP, Object.fromEntries(data.entries()));
   if (!url) {
-    formStatus.textContent = 'Nomor WhatsApp belum valid. Periksa CONTACT_WHATSAPP di static/teknoberes.js.';
+    formStatus.textContent = isEnglish ? 'WhatsApp number is not valid. Check CONTACT_WHATSAPP in static/teknoberes.js.' : 'Nomor WhatsApp belum valid. Periksa CONTACT_WHATSAPP di static/teknoberes.js.';
     formStatus.className = 'form-status is-error';
     return;
   }
   window.open(url, '_blank', 'noopener,noreferrer');
-  formStatus.textContent = 'Pesan WhatsApp sudah disiapkan di tab baru.';
+  formStatus.textContent = isEnglish ? 'WhatsApp message prepared in a new tab.' : 'Pesan WhatsApp sudah disiapkan di tab baru.';
   formStatus.className = 'form-status is-success';
 });
 

@@ -506,6 +506,12 @@ h1 em,h2 em,.service-panel h3 em{color:var(--green);font-weight:400;font-style:i
   .nav-cta{min-height:48px}
 }
 
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:700 11px/1 var(--mono);letter-spacing:.08em;text-decoration:none;transition:background .2s,border-color .2s}
+.lang-switch:hover{background:var(--paper-dark)}
+.header-actions{flex-shrink:0}
+.header-actions>*{flex:0 0 auto}
+@media(max-width:600px){.lang-switch{min-width:44px;padding:0}}
+
 
 
 

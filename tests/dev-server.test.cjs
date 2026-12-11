@@ -20,14 +20,14 @@ test('serves the active landing page at the root', async () => {
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /text\/html/);
-  assert.match(html, /otaktek_beres/);
-  assert.match(html, /href="\/?styles\.css"/);
+  assert.match(html, /OtakTek_Beres/);
+  assert.match(html, /teknoberes\.css/);
 });
 
 test('serves page assets with browser content types', async () => {
   for (const [route, contentType, bodyText] of [
-    ['/styles.css', 'text/css', '.hero'],
-    ['/app.js', 'javascript', 'CONTACT_WHATSAPP'],
+    ['/teknoberes.css', 'text/css', '.hero'],
+    ['/teknoberes.js', 'javascript', 'CONTACT_WHATSAPP'],
     ['/form-utils.js', 'javascript', 'buildWhatsAppUrl'],
     ['/service-content.js', 'javascript', 'getServiceContent'],
     ['/otaktek-logo.svg', 'image/svg\\+xml', '<svg'],

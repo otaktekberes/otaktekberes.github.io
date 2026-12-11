@@ -12,7 +12,7 @@ test('builds an encoded consultation URL from form values', () => {
 
   assert.equal(
     url,
-    'https://wa.me/6282128043450?text=Halo%2C%20saya%20ingin%20konsultasi%20melalui%20otaktek_beres.%0ANama%3A%20Sari%0AKontak%20saya%3A%20sari%40example.com%0ALayanan%3A%20Pembuatan%20website%0AKebutuhan%3A%20Landing%20page%20untuk%20toko',
+    'https://wa.me/6282128043450?text=Halo%2C%20saya%20ingin%20konsultasi%20melalui%20OtakTek_Beres.%0ANama%3A%20Sari%0AKontak%20saya%3A%20sari%40example.com%0ALayanan%3A%20Pembuatan%20website%0AKebutuhan%3A%20Landing%20page%20untuk%20toko',
   );
 });
 

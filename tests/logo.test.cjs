@@ -12,8 +12,8 @@ const pagePath = path.join(__dirname, '..', 'static', 'teknoberes.html');
 test('Otaktek logo is an accessible, scalable vector lockup', () => {
   const logo = fs.readFileSync(logoPath, 'utf8');
   assert.match(logo, /<svg[^>]+viewBox="0 0 420 64"/);
-  assert.match(logo, /<title[^>]*>Otaktek Beres<\/title>/);
-  assert.match(logo, /otaktek_beres/);
+  assert.match(logo, /<title[^>]*>OtakTek_Beres<\/title>/);
+  assert.match(logo, /OtakTek_Beres/);
   assert.match(logo, /brand-mark-accent/);
 });
 
