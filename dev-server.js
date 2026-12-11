@@ -4,8 +4,10 @@ const path = require('node:path');
 
 const ROOT = __dirname;
 const ROUTES = new Map([
-  ['/styles.css', ['static/teknoberes.css', 'text/css; charset=utf-8']],
-  ['/app.js', ['static/teknoberes.js', 'text/javascript; charset=utf-8']],
+  ['/styles.css', ['static/styles.css', 'text/css; charset=utf-8']],
+  ['/app.js', ['static/app.js', 'text/javascript; charset=utf-8']],
+  ['/teknoberes.css', ['static/teknoberes.css', 'text/css; charset=utf-8']],
+  ['/teknoberes.js', ['static/teknoberes.js', 'text/javascript; charset=utf-8']],
   ['/form-utils.js', ['static/form-utils.js', 'text/javascript; charset=utf-8']],
   ['/service-content.js', ['static/service-content.js', 'text/javascript; charset=utf-8']],
   ['/otaktek-logo.svg', ['static/otaktek-logo.svg', 'image/svg+xml']],

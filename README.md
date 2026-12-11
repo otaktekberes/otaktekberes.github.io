@@ -48,8 +48,10 @@ Tes frontend (Node.js): `node --test tests/dev-server.test.cjs tests/form-utils.
 ## Endpoint
 
 - `/` — landing page
-- `/styles.css` — stylesheet
-- `/app.js` — navigasi, pemilihan layanan, dan formulir WhatsApp
+- `/teknoberes.css` — stylesheet utama halaman Otaktek Beres
+- `/teknoberes.js` — JavaScript utama halaman Otaktek Beres
+- `/styles.css` — file CSS warisan Halaman Ferra
+- `/app.js` — file JavaScript warisan Halaman Ferra
 - `/form-utils.js` — penyusun pesan WhatsApp dan helper progres formulir
 - `/service-content.js` — konten panel layanan interaktif
 - `/otaktek-logo.svg` — logo SVG siap dipakai ulang
