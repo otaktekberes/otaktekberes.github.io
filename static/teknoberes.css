@@ -480,6 +480,32 @@ h1 em,h2 em,.service-panel h3 em{color:var(--green);font-weight:400;font-style:i
   .footer-brand .brand-logo{height:42px}
 }
 
+/* Mobile pass: larger tap targets, 16px form text (no iOS zoom), breathable footer. */
+@media(max-width:600px){
+  .header-actions{gap:8px}
+  .theme-toggle{min-height:44px;font-size:12px;padding-inline:10px}
+  .theme-glyph,.theme-glyph svg{width:18px;height:18px}
+  .menu-toggle{width:44px;height:44px}
+  .text-link{min-height:44px;align-items:center;font-size:13px}
+  .hero-lede{font-size:16px}
+  .hero-baseline>a{min-height:44px;align-items:center;font-size:12px}
+  .service-panel-footer a{min-height:44px;align-items:center}
+  .service-panel-footer p,.service-footnote{font-size:12px}
+  .contact-description{font-size:16px}
+  .contact-direct{min-height:44px;align-items:center;font-size:14px}
+  .contact-form label{font-size:13px}
+  .contact-form input,.contact-form select,.contact-form textarea{font-size:16px;min-height:48px}
+  .contact-form textarea{min-height:110px}
+  .button-lime{min-height:52px;font-size:14px}
+  .form-status,.service-form-hint{font-size:12px}
+  .form-meter-head{font-size:11px}
+  .site-footer{min-height:110px;font-size:12px}
+  .footer-brand{min-height:44px;align-items:center}
+  .back-top{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
+  .nav>a:not(.nav-cta){min-height:44px}
+  .nav-cta{min-height:48px}
+}
+
 
 
 
