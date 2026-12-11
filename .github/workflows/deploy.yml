@@ -21,12 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Force SHA-256 object format
-        run: git config --global init.defaultHash sha256
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download source
+        run: |
+          curl -L --fail https://codeload.github.com/ardioctaviand-lgtm/otaktekberes.github.io/tar.gz/refs/heads/main -o source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
