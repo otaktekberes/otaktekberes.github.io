@@ -57,7 +57,8 @@ Tes frontend (Node.js): `node --test tests/dev-server.test.cjs tests/form-utils.
 - `/otaktek-logo.svg` — logo SVG siap dipakai ulang
 - `/otaktek-logo.png` — logo raster lengkap untuk header dan footer (mode terang)
 - `/otaktek-logo-dark.png` — versi logo terang untuk mode gelap
-- `/otaktek-icon.png` — ikon pasca untuk favicon dan apple-touch-icon
+- `/otaktek-icon.svg` — favicon SVG monogram
+- `/otaktek-icon.png` — favicon dan apple-touch-icon raster 512×512
 - `/health` — mengembalikan `ok`
 - `/robots.txt` — aturan crawler dasar
 
